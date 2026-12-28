@@ -1,0 +1,111 @@
+air_threshold: 0.05
+batch_size: 1
+data: chest
+gpu_ids: '0'
+use_multi_gpu: false
+densification_interval: 100
+densify_from_iter: 0
+densify_until_iter: 5000
+display_image_num: 10
+do_density_control: true
+image_save_iter: 1000
+save_result_images: true
+img_path: ./data/strict_comparison_128x128x128/chest.npz
+img_size:
+- 128
+- 128
+- 128
+ini_intensity: 0.25
+ini_sigma: 0.15
+start: 0.15
+low_reso_stage: 5000
+train_angle_protocol: unified_ct_v2
+low_reso_geometry_mode: unified_ct_v2
+low_reso_supervision_mode: interleaved
+log_iter: 200
+max_gaussians: 300000
+max_grad: 1.0e-05
+max_iter: 15000
+min_intensity: 0.0001
+num_gaussian: 50000
+num_proj: 10
+proj_size:
+- 512
+- 512
+sigma_extent: 2
+spatial_lr_scale: 1
+tv_weight: 0.0
+val_iter: 100
+acquisition_protocol: unified_ct_v2
+val_proj_num: 10
+split_seed: 2026
+startAngle: 0.0
+totalAngle: 180.0
+randomAngle: false
+early_stop_patience: 0
+freeze_densify_after_low_res: true
+early_stop_min_delta: 0.001
+early_stop_start_iter: 0
+transition_iters: 1000
+projection_loss_normalization: voxel
+non_xyz_lr_decay_start: 5000
+non_xyz_lr_decay_end: 15000
+non_xyz_lr_decay_factor: 0.2
+clip_grad_norm: 1.0
+gaussian_budget_policy: hard_cap
+acquisition_protocol_record:
+  id: unified_ct_v2
+  sha256: 6405b16b7678c38289cb9dedec23990008a1efc84b92696218ce75b246b471fa
+  geometry:
+    dso_m: 1.0
+    dsd_m: 1.5
+    volume_size_xyz_m:
+    - 0.128
+    - 0.128
+    - 0.128
+    detector_shape_hw:
+    - 512
+    - 512
+    detector_size_hw_m:
+    - 0.192
+    - 0.2715290039756343
+    source_at_zero_xyz:
+    - 1.0
+    - 0.0
+    - 0.0
+    detector_u_at_zero_xyz:
+    - 0.0
+    - 1.0
+    - 0.0
+    detector_v_at_zero_xyz:
+    - 0.0
+    - 0.0
+    - -1.0
+  projector:
+    id: odl_astra_cuda_metre_v2
+    backend: astra_cuda
+    projection_layout: view_h_w
+initialization_downsample_mode: interleaved
+ablation_seed: 2027
+ablation_diagnostics: true
+ssim_iter: 100
+density_operations:
+  clone: true
+  split: true
+  prune: true
+growth_comparison_initialization: full
+growth_comparison_full_step: 5000
+fixed_gaussian_count: 0
+shared_prior_checkpoint_sha256: ''
+frozen_regularization_mode: structure
+frozen_gradient_fraction: 0.1
+frozen_regularization_ramp: 200
+export_frozen_volume_prior: false
+checkpoint_interval: 1000
+tv_comparison:
+  method: awtv
+  reference: external
+  update_interval: 0
+  eta: 0.03
+  parameter: 0.03
+  coefficient: matched

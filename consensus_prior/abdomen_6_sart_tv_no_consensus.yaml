@@ -1,0 +1,76 @@
+air_threshold: 0.05
+batch_size: 1
+data: abdomen
+initialization_method: sart_tv
+consensus_enabled: false
+consensus_reference: initialization
+comparison_design: initialization_consensus_2x2_v1
+ablation_seed: 2027
+reference_cache: consensus_prior/results/factorial_2x2/initializer_cache
+gpu_ids: "0"
+use_multi_gpu: false
+densification_interval: 100
+densify_from_iter: 0
+densify_until_iter: 15000
+display_image_num: 6
+do_density_control: true
+image_save_iter: 200
+save_result_images: true
+img_path: ./data/strict_comparison_128x128x128/abdomen.npz
+img_size:
+- 128
+- 128
+- 128
+ini_intensity: 0.25
+ini_sigma: 0.15
+start: 0.15
+low_reso_stage: 5000
+# Unified comparison protocol; historical 20-view configs retain the legacy path.
+train_angle_protocol: unified_ct_v2
+low_reso_geometry_mode: unified_ct_v2
+low_reso_supervision_mode: interleaved
+log_iter: 200
+max_gaussians: 300000
+max_grad: 1.0e-05
+max_iter: 15000
+min_intensity: 0.0001
+num_gaussian: 50000
+num_proj: 6
+proj_size:
+- 512
+- 512
+sigma_extent: 2
+spatial_lr_scale: 1
+tv_weight: 0.0
+val_iter: 100
+acquisition_protocol: unified_ct_v2
+val_proj_num: 6
+split_seed: 2026
+startAngle: 0.0
+totalAngle: 180.0
+randomAngle: false
+early_stop_patience: 0
+freeze_densify_after_low_res: true
+transition_iters: 1000
+projection_loss_normalization: voxel
+non_xyz_lr_decay_start: 5000
+non_xyz_lr_decay_end: 15000
+non_xyz_lr_decay_factor: 0.2
+clip_grad_norm: 1.0
+gaussian_budget_policy: hard_cap
+initialization_downsample_mode: interleaved
+checkpoint_interval: 1000
+consensus_prior:
+  sart_tv:
+    sweeps: 2
+    relaxation: 0.5
+    tv_strength: 0.005
+    tv_steps: 20
+  consensus:
+    strength: 0.01
+    weight: 0.05
+    steps: 12
+    interval: 10
+    edge_scale: 0.04
+    edge_minimum: 0.2
+    tv_fraction: 0.5

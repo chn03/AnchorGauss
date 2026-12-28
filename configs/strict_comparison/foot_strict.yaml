@@ -1,0 +1,14 @@
+data: foot_strict
+img_path: data/strict_comparison_128x128x128/foot.npz
+img_size:
+- 128
+- 128
+- 128
+num_proj: 10
+proj_size:
+- 128
+- 128
+batch_size: 1
+gpu_ids: '0'
+use_multi_gpu: false
+max_iter: 1

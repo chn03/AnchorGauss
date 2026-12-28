@@ -1,0 +1,106 @@
+air_threshold: 0.05
+batch_size: 1
+data: abdomen
+gpu_ids: '0'
+use_multi_gpu: false
+densification_interval: 100
+densify_from_iter: 0
+densify_until_iter: 15000
+display_image_num: 8
+do_density_control: true
+image_save_iter: 200
+img_path: ./data/strict_comparison_128x128x128/abdomen.npz
+img_size:
+- 128
+- 128
+- 128
+ini_intensity: 0.25
+ini_sigma: 0.15
+start: 0.15
+low_reso_stage: 5000
+log_iter: 200
+max_gaussians: 300000
+max_grad: 1.0e-05
+max_iter: 15000
+min_intensity: 0.0001
+num_gaussian: 50000
+num_proj: 6
+proj_size:
+- 512
+- 512
+sigma_extent: 2
+spatial_lr_scale: 1
+tv_weight: 0.0
+val_iter: 100
+med_guidance:
+  enabled: true
+  phase: 12
+  model_path: /home/chn/3dgr_medgemma_reallocation/models/medgemma-1.5-4b-it/
+  semantic_enabled: true
+  model_python: ''
+  medgemma_device: cuda:0
+  model_dtype: bfloat16
+  model_lifecycle: load_on_demand
+  max_new_tokens: 1024
+  inference_timeout: 1800
+  slice_stride: 16
+  model_input_size:
+  - 448
+  - 448
+  normalization_percentiles:
+  - 0.5
+  - 99.5
+  semantic_update_iters:
+  - 6000
+  - 9000
+  - 12000
+  snapshot_shape:
+  - 128
+  - 128
+  - 128
+  semantic_plane_radius: 16.0
+  semantic_peak: 0.95
+  semantic_weight: 0.2
+  structure_weight: 0.35
+  confidence_enabled: true
+  confidence_start_iter: 3000
+  confidence_eval_interval: 100
+  structural_start_iter: 6000
+  gate_start_iter: 6000
+  probation_enabled: true
+  probation_iters: 300
+  confirm_threshold: 0.55
+  recycle_threshold: 0.25
+  uncertain_patience: 300
+  use_confidence_gate: true
+  temporal_weight: 0.45
+  structural_confidence_weight: 0.35
+  semantic_confidence_weight: 0.2
+  tracker_ema_decay: 0.95
+  confidence_ema_decay: 0.8
+  stability_scale: 0.002
+  normalization_quantile: 0.95
+  epsilon: 1.0e-08
+  recycle_enabled: true
+  recycle_mode: semantic
+  recycle_start_iter: 6500
+  recycle_stop_iter: 13500
+  recycle_interval: 500
+  recycle_ratio: 0.01
+  recycle_cooldown: 500
+  max_recycle_count: 3
+  recycle_min_age: 500
+  recycle_priority_threshold: 0.25
+  target_min_structure: 0.05
+  target_min_semantic: 0.05
+  target_jitter_voxels: 0.25
+  recycle_scale: 0.01
+  recycle_intensity_factor: 0.25
+  recycle_intensity_floor: 0.001
+  semantic_decay_start: 12000
+  semantic_decay_factor: 0.5
+  densify_stop_iter: 13500
+  checkpoint_interval: 500
+  save_debug: true
+  debug_point_limit: 10000
+  seed: 2026
